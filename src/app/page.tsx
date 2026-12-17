@@ -531,7 +531,7 @@ export default function HomePage() {
                       <div className="flex items-center gap-3">
                         {/* Left side: info */}
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-semibold text-sm leading-tight mb-1.5 truncate" title={product.descricao}>
+                          <h3 className="font-semibold text-sm leading-tight mb-1.5" title={product.descricao}>
                             {product.descricao}
                           </h3>
                           <div className="flex flex-wrap gap-1.5 mb-1.5">
