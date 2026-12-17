@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import bcrypt from "bcryptjs"
+import { Prisma } from "@prisma/client"
 import { db } from "@/lib/db"
 
 export async function POST(request: NextRequest) {
@@ -41,6 +42,18 @@ export async function POST(request: NextRequest) {
     })
   } catch (error) {
     console.error("Login error:", error)
+
+    // Banco de dados inacessivel (ex: DATABASE_URL nao configurado no Vercel)
+    if (
+      (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P1001") ||
+      (error instanceof Prisma.PrismaClientInitializationError)
+    ) {
+      return NextResponse.json(
+        { error: "Banco de dados nao conectado. Configure o banco no Vercel (Storage > Neon) e faca Redeploy." },
+        { status: 503 }
+      )
+    }
+
     return NextResponse.json(
       { error: "Erro interno do servidor" },
       { status: 500 }
